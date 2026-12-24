@@ -15,7 +15,7 @@
     "@zip.js/zip.js": "^2.7.32",
     "docxtemplater": "^3.42.7",
     "eslint-plugin-svelte": "^2.35.1",
-    "papaparse": "^5.4.1",
+    "papaparse": "^5.7.1",
     "pizzip": "^3.1.4",
     "simple-icons": "^10.4.0",
     "svelte-color-picker": "^1.0.7",
