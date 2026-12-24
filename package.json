@@ -14,7 +14,7 @@
     "@tauri-apps/api": "^1.5.3",
     "@zip.js/zip.js": "^2.7.32",
     "docxtemplater": "^3.42.7",
-    "eslint-plugin-svelte": "^2.35.1",
+    "eslint-plugin-svelte": "^2.46.1",
     "papaparse": "^5.7.1",
     "pizzip": "^3.1.4",
     "simple-icons": "^10.4.0",
@@ -23,7 +23,7 @@
     "xml-escape": "^1.1.0"
   },
   "devDependencies": {
-    "@sveltejs/vite-plugin-svelte": "^3.0.1",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "@tauri-apps/cli": "^1.5.9",
     "@tsconfig/svelte": "^5.0.2",
     "@types/node": "^20.10.5",
@@ -33,7 +33,7 @@
     "@typescript-eslint/eslint-plugin": "^6.16.0",
     "@typescript-eslint/parser": "^6.16.0",
     "eslint": "^8.56.0",
-    "svelte": "^4.2.19",
+    "svelte": "^5.63.0",
     "svelte-check": "^3.6.2",
     "svelte-icons": "^2.1.0",
     "svelte-preprocess": "^5.1.3",
