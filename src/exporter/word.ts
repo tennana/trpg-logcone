@@ -36,7 +36,7 @@ export default class Word implements Exporter {
         <w:tab/>
       </w:r>
       ${contentXml}
-      ${this.LINE_SEPARATOR.repeat(decoration.lineBreakNum || 0)}
+      ${this.LINE_SEPARATOR.repeat(decoration?.lineBreakNum ?? 0)}
     </w:p>`;
         }).join("");
     }
@@ -113,7 +113,7 @@ export default class Word implements Exporter {
               </w:rPr>
             </w:pPr>
             ${contentXml}
-            ${this.LINE_SEPARATOR.repeat(decoration.lineBreakNum || 0)}
+            ${this.LINE_SEPARATOR.repeat(decoration?.lineBreakNum ?? 0)}
           </w:p>
         </w:tc>
       </w:tr>`
@@ -168,9 +168,14 @@ export default class Word implements Exporter {
             zipCrypto: false
         });
         for await(const entry of oldZip.getEntriesGenerator()) {
+            if (entry.directory) {
+                continue;
+            }
+            if (!entry.getData) {
+                throw new Error(`Unable to extract ZIP entry: ${entry.filename}`);
+            }
             const content = await entry.getData(new zip.BlobWriter());
-            if (!entry.directory)
-                await newZip.add(entry.filename, new zip.BlobReader(content), {directory: entry.directory});
+            await newZip.add(entry.filename, new zip.BlobReader(content));
         }
         const [file] = await Promise.all([
             newZip.close(),

@@ -1,6 +1,6 @@
 import {writable} from "svelte/store";
 
-const {subscribe, set, update} = writable([] as Speaker[]);
+const {subscribe, set, update} = writable<Speaker[]>([]);
 
 export interface ParagraphStyle {
     color: string;
@@ -17,16 +17,16 @@ export function createInitParagraph(color: string = "", lineBreakNum: number = 0
 export interface Speaker {
     identity: string;
     name: string;
-    paragraph?: ParagraphStyle;
+    paragraph: ParagraphStyle;
 }
 
-function addSpeaker(speaker: Speaker) {
+function addSpeaker(speaker: Omit<Speaker, "paragraph"> & { paragraph?: ParagraphStyle }) {
     update(function (state) {
         if (state.findIndex((s) => s.identity === speaker.identity) === -1) {
-            if (!speaker.paragraph) {
-                speaker.paragraph = createInitParagraph();
-            }
-            state.push(speaker);
+            state.push({
+                ...speaker,
+                paragraph: speaker.paragraph ?? createInitParagraph()
+            });
         }
         return state;
     });

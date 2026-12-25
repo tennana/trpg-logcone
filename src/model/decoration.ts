@@ -27,7 +27,7 @@ export function createEmptyDecoration(): Decoration {
 }
 
 export function isValidDecoration(decoration: Decoration): boolean {
-    return decoration.startChar && decoration.endChar &&
+    return decoration.startChar.length > 0 && decoration.endChar.length > 0 &&
         !decoration.startChar.includes(decoration.endChar) &&
         !decoration.endChar.includes(decoration.startChar);
 }

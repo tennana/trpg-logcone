@@ -1,4 +1,3 @@
-import type { ReadableStream, ReadableStreamDefaultReadResult } from "stream/web";
 import {sayStore} from "../model/say";
 import {createInitParagraph, speakerStore} from "../model/speaker";
 import type {InputConverter} from "./converter";
@@ -28,18 +27,18 @@ export class CcfoliaV122Html implements InputConverter {
         let previous = "";
         let hashCode = 0;
         const regexp = this.rowRegexp;
-        const reader = (file.stream() as unknown as ReadableStream<ArrayBuffer>).getReader();
+        const reader = file.stream().getReader();
         const textDecoder = new TextDecoder();
-        void reader.read().then(function doChunk({value, done}: ReadableStreamDefaultReadResult<ArrayBuffer>): Promise<ReadableStreamDefaultReadResult<ArrayBuffer> | undefined> {
+        void reader.read().then(async function doChunk({value, done}: ReadableStreamReadResult<Uint8Array>): Promise<void> {
             previous += textDecoder.decode(value);
-            let result:RegExpExecArray;
-            while (result = regexp.exec(previous)) {
+            let result: RegExpExecArray | null;
+            while ((result = regexp.exec(previous)) !== null) {
                 hashCode = CcfoliaV122Html.step(result, hashCode);
             }
             if (done) {
                 return;
             }
-            return reader.read().then(doChunk);
+            await reader.read().then(doChunk);
         });
     }
 

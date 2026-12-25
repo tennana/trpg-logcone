@@ -2,6 +2,7 @@
     import Select from 'svelte-select';
     import {exportFile} from "../exporter/exporter";
     import templates from "../exporter/templates";
+    import type {Template} from "../exporter/templates";
     import type {Decoration} from "../model/decoration";
     import {decorationStore} from "../model/decoration";
     import type {ConcatMessage} from "../model/exportMessage";
@@ -28,7 +29,7 @@
         }, 1000);
     }
 
-    function handleSelect(e: CustomEvent) {
+    function handleSelect(e: CustomEvent<Template>) {
         selectTemplate = e.detail
     }
 </script>
@@ -37,7 +38,7 @@
     <dt>出力テンプレート</dt>
     <dd>
         <div style="width: fit-content; min-width: 18em;">
-            <Select items={templates} labelIdentifier="name" optionIdentifier="id" value={selectTemplate}
+            <Select items={templates} label="name" itemId="id" value={selectTemplate}
                     listAutoWidth={true} on:select={handleSelect}/>
         </div>
     </dd>

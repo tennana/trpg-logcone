@@ -6,12 +6,12 @@ import {speakerStore} from "./speaker";
 
 export interface ConcatMessage extends Message {
     name: string;
-    speakerSetting: Speaker;
+    speakerSetting: Speaker | undefined;
 }
 
-export const exportMessageStore = derived([sayStore, speakerStore], ($values, set) => {
-    set($values[0].map(message => {
-        const speaker = $values[1].find(speaker => speaker.identity === message.speaker);
-        return {...message, name: message.overrideName || speaker && speaker.name || "", speakerSetting: speaker}
-    }) as ConcatMessage[])
-})
+export const exportMessageStore = derived([sayStore, speakerStore], ([$messages, $speakers]): ConcatMessage[] => {
+    return $messages.map(message => {
+        const speaker = $speakers.find(speaker => speaker.identity === message.speaker);
+        return {...message, name: message.overrideName || speaker?.name || "", speakerSetting: speaker};
+    });
+});

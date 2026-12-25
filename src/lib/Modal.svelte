@@ -1,12 +1,12 @@
-<script>
+<script lang="ts">
 	import {createEventDispatcher, onDestroy, onMount} from 'svelte';
 
 	const dispatch = createEventDispatcher();
 	const close = () => dispatch('close');
 
-	let modal;
+	let modal: HTMLDivElement;
 
-	const handle_keydown = (e) => {
+	const handle_keydown = (e: KeyboardEvent) => {
 		if (e.key === 'Escape') {
 			close();
 			return;
@@ -14,10 +14,13 @@
 
 		if (e.key === 'Tab') {
 			// trap focus
-			const nodes = modal.querySelectorAll('*');
-			const tabbable = Array.from(nodes).filter(n => n.tabIndex >= 0);
+			const tabbable = Array.from(modal.querySelectorAll('*')).filter(
+				(node): node is HTMLElement | SVGElement =>
+					(node instanceof HTMLElement || node instanceof SVGElement) && node.tabIndex >= 0
+			);
+			if (tabbable.length === 0) return;
 
-			let index = tabbable.indexOf(document.activeElement);
+			let index = tabbable.findIndex(node => node === document.activeElement);
 			if (index === -1 && e.shiftKey) index = 0;
 
 			index += tabbable.length + (e.shiftKey ? -1 : 1);
@@ -28,10 +31,10 @@
 		}
 	};
 
-	const previously_focused = (typeof document !== 'undefined' && document.activeElement);
+	const previously_focused = typeof document === 'undefined' ? null : document.activeElement;
 
     onDestroy(() => {
-      if (previously_focused) {
+      if (previously_focused && (previously_focused instanceof HTMLElement || previously_focused instanceof SVGElement)) {
         previously_focused.focus();
       }
     });
@@ -43,7 +46,7 @@
 
 <svelte:window on:keydown={handle_keydown}/>
 
-<div class="modal-background" on:click={close}></div>
+<button type="button" class="modal-background" aria-label="閉じる" tabindex="-1" on:click={close}></button>
 
 <div class="modal" role="dialog" aria-modal="true" bind:this={modal}>
     <slot name="header"></slot>
@@ -62,6 +65,10 @@
         left: 0;
         width: 100%;
         height: 100%;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0;
         background: rgba(0,0,0,0.3);
     }
 
